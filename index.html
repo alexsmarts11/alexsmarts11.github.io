@@ -2,15 +2,152 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>MPTCP — Multipath TCP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPTCP — Multipath TCP | Главная</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="about/">О протоколе</a> |
-    <a href="blog/post1.html">Блог о MPTCP</a>
-  </nav>
-  <h1>Multipath TCP (MPTCP)</h1>
-  <p>Протокол транспортного уровня, позволяющий одному TCP-соединению использовать несколько сетевых путей (например, Wi-Fi и мобильную сеть) одновременно.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">MPTCP<span>.lab</span></a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="about/index.html">О протоколе</a>
+        <a href="blog/post1.html">Блог: Статья 1</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">RFC 8684 • Транспортный уровень</span>
+          <h1>Multipath TCP: надёжная передача данных по нескольким каналам одновременно</h1>
+          <p class="lead">
+            <strong>MPTCP (Multipath Transmission Control Protocol)</strong> — это расширение классического протокола TCP, позволяющее одному соединению использовать сразу несколько сетевых интерфейсов (например, Wi-Fi и мобильную сеть 4G/5G) для повышения пропускной способности и отказоустойчивости.
+          </p>
+          <div class="hero-actions">
+            <a href="blog/post1.html" class="btn btn-primary">Читать разбор в блоге</a>
+            <a href="about/index.html" class="btn btn-secondary">Подробнее о проекте</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/test.jpg" alt="Схема и визуализация работы протокола Multipath TCP">
+          <p class="caption">Иллюстрация многопоточной передачи данных в MPTCP</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Ключевые возможности MPTCP</h2>
+        <p class="section-intro">
+          В отличие от стандартного TCP, который жёстко привязывает сессию к одной паре IP-адресов, MPTCP разделяет транспортный поток на независимые субпотоки (subflows), сохраняя прозрачность для прикладных программ.
+        </p>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Агрегация пропускной способности</h3>
+            <p>
+              Трафик одного приложения распределяется между несколькими активными каналами связи, суммируя их скорость при передаче крупных файлов и потокового видео.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Бесшовное переключение (Handover)</h3>
+            <p>
+              При обрыве Wi-Fi или ухудшении сигнала соединение автоматически продолжает работу через сотовую сеть без разрыва сессии и повторной авторизации.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Совместимость с инфраструктурой</h3>
+            <p>
+              Каждый субпоток выглядит для промежуточных маршрутизаторов и межсетевых экранов как обычный TCP-поток, а управляющая информация передаётся в опциях заголовка TCP.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Сравнение классического TCP и MPTCP</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>Классический TCP</th>
+                <th>Multipath TCP (MPTCP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Количество каналов на сессию</td>
+                <td>Один интерфейс (одна пара IP:порт)</td>
+                <td>Несколько субпотоков через разные интерфейсы</td>
+              </tr>
+              <tr>
+                <td>Поведение при обрыве сети</td>
+                <td>Разрыв соединения и переподключение</td>
+                <td>Перенос трафика на оставшиеся активные пути</td>
+              </tr>
+              <tr>
+                <td>Использование полосы пропускания</td>
+                <td>Ограничено скоростью одного канала</td>
+                <td>Суммирование пропускной способности доступных каналов</td>
+              </tr>
+              <tr>
+                <td>Поддержка приложениями</td>
+                <td>Стандартный сокетный API</td>
+                <td>Прозрачная работа через стандартные сокеты ОС</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Где применяется Multipath TCP</h2>
+        <div class="two-col">
+          <div>
+            <h3>Мобильные устройства и гибридный доступ</h3>
+            <p>
+              Современные смартфоны используют MPTCP для одновременной работы голосовых ассистентов, стриминга и загрузки данных через Wi-Fi и сотовую сеть. Операторы связи применяют его в гибридных CPE-маршрутизаторах, объединяющих проводной канал и LTE/5G.
+            </p>
+          </div>
+          <div>
+            <h3>Дата-центры и отказоустойчивые магистрали</h3>
+            <p>
+              В сетях центров обработки данных с топологией Fat-Tree или Clos протокол MPTCP позволяет эффективно балансировать нагрузку между множеством параллельных маршрутов и снижать задержки при перегрузке отдельных узлов.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h3>Изучите материалы сайта</h3>
+            <p>Перейдите в раздел с техническим описанием или откройте первую публикацию в блоге.</p>
+          </div>
+          <div class="cta-links">
+            <a href="about/index.html" class="btn btn-secondary">О протоколе (About)</a>
+            <a href="blog/post1.html" class="btn btn-primary">Статья 1 в блоге</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Учебный проект по протоколу Multipath TCP (MPTCP)</p>
+      <div class="footer-nav">
+        <a href="index.html">Главная</a>
+        <a href="about/index.html">О протоколе</a>
+        <a href="blog/post1.html">Блог</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
