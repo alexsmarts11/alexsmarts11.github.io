@@ -2,12 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Первая запись блога</title>
+  <title>Блог о MPTCP — Подпути и передача данных</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <h1>Первая запись блога</h1>
-  <p>Это статическая страница в подкаталоге /blog/.</p>
-  <p><a href="../index.html">Вернуться на главную</a></p>
+  <nav>
+    <a href="../index.html">Главная</a> |
+    <a href="../about/">О протоколе</a>
+  </nav>
+  <h1>Как MPTCP управляет подпутями</h1>
+  <p>MPTCP создаёт несколько TCP-подпутей (subflows) внутри единого логического соединения и координирует доставку пакетов с помощью порядковых номеров уровня соединения.</p>
+  <img src="../images/test.jpg" alt="Иллюстрация к статье о протоколе MPTCP" width="400">
 </body>
 </html>
